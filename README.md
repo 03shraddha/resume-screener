@@ -1,27 +1,16 @@
 # AI Resume Screener
 
-A two-pass AI pipeline that reads a folder of PDF resumes, extracts structured facts from each one, then scores and ranks all candidates comparatively — and outputs everything into a clean, colour-coded Excel spreadsheet.
+a relative had 25+ resume PDFs to screen before monday — conducting interviews at an IIT, on a weekend. to save them time (and earn family AI hero points), i built this in ~30 minutes.
 
-Built with OpenAI's GPT-4o-mini and a handful of Python libraries. Took ~10 minutes to screen a batch of candidates that would have taken hours manually.
+- reads every PDF and extracts structured data
+- pulls experience relevant to the role from each resume
+- scores and ranks candidates comparatively — not in isolation
+- generates interview questions tailored to each person's background
+- outputs everything into a colour-coded Excel report
 
----
+**cost: under $1 in API usage.**
 
-## why this exists
-
-a relative had 25+ resume PDFs to go through before an interview they were conducting at an IIT — on a weekend, under time pressure, before monday.
-
-to save them time (and earn family AI hero points), i built this script in ~30 minutes. it:
-
-- read every PDF and extracted structured data
-- pulled experience relevant to the role from each resume
-- scored each candidate based on fit for the job
-- generated interview questions tailored to their specific background
-
-total API cost: **under $1.**
-
----
-
-it also made something pretty visible: resume screening is arbitrary, even at top companies recruiting at top colleges. even a well-run company that shows up to hire has *someone* on the inside who is expected to manually read through a stack of PDFs, make judgment calls, and shortlist candidates — often under time pressure, often on a weekend. this just makes that process faster and a little more consistent.
+also a small reminder that even top companies recruiting at top colleges have someone manually reading through a stack of PDFs, making judgment calls, under time pressure, on a weekend. this just makes that faster and more consistent.
 
 ---
 
