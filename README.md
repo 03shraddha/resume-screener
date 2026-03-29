@@ -6,6 +6,25 @@ Built with OpenAI's GPT-4o-mini and a handful of Python libraries. Took ~10 minu
 
 ---
 
+## why this exists
+
+a relative had 25+ resume PDFs to go through before an interview they were conducting at an IIT — on a weekend, under time pressure, before monday.
+
+to save them time (and earn family AI hero points), i built this script in ~30 minutes. it:
+
+- read every PDF and extracted structured data
+- pulled experience relevant to the role from each resume
+- scored each candidate based on fit for the job
+- generated interview questions tailored to their specific background
+
+total API cost: **under $1.**
+
+---
+
+it also made something pretty visible: resume screening is arbitrary, even at top companies recruiting at top colleges. even a well-run company that shows up to hire has *someone* on the inside who is expected to manually read through a stack of PDFs, make judgment calls, and shortlist candidates — often under time pressure, often on a weekend. this just makes that process faster and a little more consistent.
+
+---
+
 ## What it does
 
 **Pass 1 — Extract**
