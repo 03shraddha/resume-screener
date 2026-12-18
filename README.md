@@ -1,23 +1,30 @@
-# ai resume screener
+<h1 align="center">🗂️ ai resume screener</h1>
 
-a relative had 25+ resume PDFs to screen before monday — conducting interviews at an IIT, on a weekend. to save them time (and earn family AI hero points), i built this in ~30 minutes.
+<p align="center"><b>Reads a stack of resume PDFs and returns a ranked, colour-coded excel report.</b></p>
 
-- reads every PDF and extracts structured data
-- pulls experience relevant to the role from each resume
-- scores and ranks candidates comparatively — not in isolation
-- generates interview questions tailored to each person's background
-- outputs everything into a colour-coded excel report
+<p align="center"><a href="https://github.com/03shraddha/resume-screener"><img alt="GitHub stars" src="https://img.shields.io/github/stars/03shraddha/resume-screener?logo=github&label=stars"></a> <a href="https://platform.openai.com"><img alt="works with OpenAI" src="https://img.shields.io/badge/works_with-OpenAI-1e1b4b"></a></p>
 
-**cost: under $1 in API usage.**
+## Features
 
-also a small reminder that even top companies recruiting at top colleges have someone manually reading through a stack of PDFs, making judgment calls, under time pressure, on a weekend. this just makes that faster and more consistent.
+ai resume screener turns a folder of resume PDFs into one ranked excel report.
 
----
+<p align="center">📥<br><b>Read every resume</b><br>reads every PDF and extracts structured data</p>
+
+<p align="center">🎯<br><b>Find the relevant part</b><br>pulls experience relevant to the role from each resume</p>
+
+<p align="center">⚖️<br><b>Rank side by side</b><br>scores and ranks candidates comparatively, not in isolation</p>
+
+<p align="center">❓<br><b>Ask the right questions</b><br>generates interview questions tailored to each person's background</p>
+
+<p align="center">📊<br><b>Open one excel file</b><br>outputs everything into a colour-coded excel report</p>
+
+<p align="center">💸<br><b>Pay pennies</b><br><b>cost: under $1 in API usage.</b></p>
 
 ## what it does
 
-**pass 1 — extract**
+**pass 1: extract**
 reads every PDF in the folder and asks the AI to pull out:
+
 - a skills summary (only categories actually present in the resume)
 - top 5 candidate strengths (grounded in real projects from the resume)
 - 5 tailored interview questions (specific to that person's background)
@@ -25,108 +32,50 @@ reads every PDF in the folder and asks the AI to pull out:
 
 results are cached to `.resume_cache.json` so re-runs don't re-call the API for resumes already processed.
 
-**pass 2 — rank**
-sends all candidates to the AI in one batch for comparative scoring. forces a spread — no grade inflation, no everyone-gets-a-7. each candidate gets:
+**pass 2: rank**
+sends all candidates to the AI in one batch for comparative scoring. forces a spread, no grade inflation, no everyone-gets-a-7. each candidate gets:
+
 - a relevance flag: `Relevant` / `Partially Relevant` / `Not Relevant`
 - a score out of 10
-- a 50–80 word justification with specific evidence
+- a 50 to 80 word justification with specific evidence
 
 **output**
 a formatted excel file (`resume_analysis.xlsx`) with alternating row colours, colour-coded fit flags (green / yellow / red), frozen header row, and wrapped text.
 
----
+## Fit
 
-## setup
+Use it when:
 
-### 1. clone and install dependencies
+- you have a stack of resume PDFs to screen for one role, and little time.
+- you want candidates scored against each other, not one at a time.
 
-```bash
-git clone <your-repo-url>
-cd <repo-folder>
-pip install -r requirements.txt
-```
+Look elsewhere when:
 
-### 2. add your openai API key
+- you cannot send resume text to OpenAI: every resume goes to its API for extraction and scoring.
+- your PDFs are scans: it skips any PDF with no extractable text.
+- you want a web app: this is one script you run from a terminal.
 
-```bash
-cp .env.example .env
-```
+It needs an OpenAI API key and python 3.10 or newer. Clone the repository, install its python dependencies, add your key, and set your role in the configuration block of the script, as [CONTRIBUTING](.github/CONTRIBUTING.md) describes.
 
-open `.env` and replace `your-openai-api-key-here` with your actual key from [platform.openai.com](https://platform.openai.com/api-keys).
+## How it compares
 
-### 3. configure for your role
+| | [03shraddha/resume-screener](https://github.com/03shraddha/resume-screener) | [punit2911/Hirepanel](https://github.com/punit2911/Hirepanel) | [ktf425512/ai-resume-selector](https://github.com/ktf425512/ai-resume-selector) |
+|---|---|---|---|
+| Interface | CLI | Web app | CLI, notebook |
+| Output | Excel | Web page | Files |
+| Model | OpenAI | Optional | OpenAI |
 
-open `pipeline.py` and edit the **configuration** block near the top:
+## Security and limits
 
-```python
-RECRUITER_PERSONA = "a senior technical recruiter specializing in [YOUR DOMAIN] engineering"
-TEAM_NAME         = "[YOUR TEAM NAME]"
-SKILL_CATEGORIES  = """
-(1) [Skill category 1] — e.g. core domain tools or platforms;
-...
-"""
-DOMAIN_EXPERIENCE_LABEL = "[domain]-relevant experience"
-```
+The one credential is an OpenAI API key, kept in a local environment file and sent to OpenAI only. The text of every resume goes to OpenAI for extraction and scoring.
 
-also fill in the scoring tier descriptions to match what "good" looks like for your role:
+- ❌ sends resumes anywhere but OpenAI
+- ❌ updates itself
+- ❌ sends telemetry
 
-```python
-SCORE_TIER_HIGH    = "Hands-on experience directly central to the role with strong outcomes"
-SCORE_TIER_MID     = "Solid candidate with adjacent or transferable domain experience"
-# ... etc.
-```
+By default it reads every PDF in the folder that holds the script, and a rerun reuses saved results for resumes it already processed.
 
-### 4. drop in your resumes
-
-put all candidate PDF resumes into the same folder as `pipeline.py`.
-
-### 5. run
-
-```bash
-python pipeline.py
-```
-
-the output `resume_analysis.xlsx` will appear in the same folder.
-
----
-
-## project structure
-
-```
-.
-├── pipeline.py          # main script
-├── requirements.txt     # python dependencies
-├── .env.example         # template for your API key
-├── .gitignore           # keeps secrets, PDFs, and output out of git
-└── README.md
-```
-
----
-
-## cost estimate
-
-uses `gpt-4o-mini`. a batch of ~25 resumes typically costs well under $0.10 in API credits.
-
----
-
-## customisation ideas
-
-- swap `gpt-4o-mini` for `gpt-4o` in `pipeline.py` if you want higher-quality extraction on complex resumes
-- add a `MIN_SCORE_THRESHOLD` to auto-filter the output sheet
-- extend the excel formatter with additional conditional formatting rules
-- point `RESUME_DIR` to a different folder to screen multiple batches without moving files
-
----
-
-## requirements
-
-- python 3.10+
-- openai API key
-
-```
-openai
-pandas
-openpyxl
-pdfplumber
-python-dotenv
-```
+| Default | Bypass |
+|---------|--------|
+| Reads PDFs from the script's folder | Change `RESUME_DIR` |
+| Reuses saved results | Delete `.resume_cache.json` |
