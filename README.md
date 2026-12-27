@@ -2,6 +2,10 @@
 
 a relative had 25+ resume PDFs to screen before monday — conducting interviews at an IIT, on a weekend. to save them time (and earn family AI hero points), i built this in ~30 minutes.
 
+![Script scores three made-up resumes and explains the top match](docs/demo.gif)
+
+*Three made-up resumes, run on `sarvam-105b` instead of `gpt-4o-mini`. `show.py` is a demo helper that prints the top row of the Excel report.*
+
 - reads every PDF and extracts structured data
 - pulls experience relevant to the role from each resume
 - scores and ranks candidates comparatively — not in isolation
