@@ -1,10 +1,8 @@
+<table align="right"><tr><td><img width="400" src="docs/demo.gif" alt="Script scores three made-up resumes and explains the top match"><br><sub>Three made-up resumes, run on <code>sarvam-105b</code> instead of<br><code>gpt-4o-mini</code>. <code>show.py</code> is a demo helper that prints the<br>top row of the Excel report.</sub></td></tr></table>
+
 # ai resume screener
 
 a relative had 25+ resume PDFs to screen before monday — conducting interviews at an IIT, on a weekend. to save them time (and earn family AI hero points), i built this in ~30 minutes.
-
-![Script scores three made-up resumes and explains the top match](docs/demo.gif)
-
-*Three made-up resumes, run on `sarvam-105b` instead of `gpt-4o-mini`. `show.py` is a demo helper that prints the top row of the Excel report.*
 
 - reads every PDF and extracts structured data
 - pulls experience relevant to the role from each resume
